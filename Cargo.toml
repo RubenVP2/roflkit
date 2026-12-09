@@ -1,0 +1,39 @@
+[package]
+name = "roflkit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Open-source Rust library and CLI to inspect, verify, decrypt, decompress, and extract League of Legends .rofl (ROFL1 & ROFL2) replay files without a Riot client."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/RubenVP2/roflkit"
+documentation = "https://docs.rs/roflkit"
+keywords = ["league-of-legends", "rofl", "replay", "parser", "riot"]
+categories = ["parser-implementations", "command-line-utilities", "games"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:colored", "dep:comfy-table"]
+
+[dependencies]
+base64 = "0.22"
+blowfish = "0.9"
+cipher = "0.4"
+flate2 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+zstd = "0.13"
+
+# Optional CLI dependencies
+clap = { version = "4", features = ["derive"], optional = true }
+colored = { version = "2", optional = true }
+comfy-table = { version = "7", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "roflkit"
+path = "src/main.rs"
+required-features = ["cli"]
